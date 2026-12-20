@@ -1,0 +1,9 @@
+<table>
+  <tr><th>#</th><th>Name</th><th>Topic</th><th>Level</th><th>Net wpm</th><th>Accuracy</th><th>Date</th></tr>
+  {% for s in scores %}
+  <tr class="{{ 'me' if rank is defined and loop.index == rank }}">
+    <td>{{ loop.index }}</td><td>{{ s.name }}</td><td>{{ s.topic or "yeast" }}</td><td>{{ s.level }}</td>
+    <td>{{ s.net_wpm }}</td><td>{{ s.accuracy }}%</td><td class="muted">{{ s.date }}</td>
+  </tr>
+  {% endfor %}
+</table>

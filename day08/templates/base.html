@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yeast &amp; Evolution Typing Game</title>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1f2328; --muted:#6b7280; --accent:#2563eb;
+          --ok:#15803d; --bad:#b91c1c; --line:#e5e7eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16181c; --card:#1f2228; --ink:#e6e6e6; --muted:#9aa0a6; --accent:#60a5fa;
+            --ok:#4ade80; --bad:#f87171; --line:#33373e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:20px; margin-bottom:20px; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; }
+  .tabs a { padding:6px 14px; border-radius:999px; border:1px solid var(--line);
+            color:var(--ink); text-decoration:none; text-transform:capitalize; }
+  .tabs a.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .passage { font: 20px/1.7 ui-monospace, Consolas, monospace; white-space: pre-wrap;
+             user-select: none; margin-bottom: 16px; }
+  .passage .ok { color: var(--ok); }
+  .passage .bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, transparent); }
+  .passage .cur { border-bottom: 2px solid var(--accent); }
+  textarea { width:100%; min-height:120px; font: 18px/1.5 ui-monospace, Consolas, monospace;
+             padding:12px; border-radius:8px; border:1px solid var(--line);
+             background:var(--bg); color:var(--ink); resize:vertical; }
+  input[type=text] { padding:8px 10px; border-radius:8px; border:1px solid var(--line);
+                     background:var(--bg); color:var(--ink); font-size:15px; }
+  button, .btn { padding:9px 18px; border-radius:8px; border:0; background:var(--accent);
+                 color:#fff; font-size:15px; cursor:pointer; text-decoration:none; display:inline-block; }
+  .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  .live { display:flex; gap:24px; color:var(--muted); font-variant-numeric: tabular-nums; }
+  .live b { color: var(--ink); font-size: 20px; }
+  .stats { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; }
+  .stat { border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .stat .v { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stat .l { color: var(--muted); font-size: 14px; }
+  table { width:100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; font-size: 14px; }
+  tr.me td { font-weight: 600; color: var(--accent); }
+  .muted { color: var(--muted); }
+  .wrong { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Yeast &amp; Evolution Typing Game</h1>
+  <p class="sub">Type the passage as fast and as accurately as you can.</p>
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

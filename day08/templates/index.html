@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <nav class="tabs">
+    {% for t in topics %}<a href="?topic={{ t }}&level={{ level }}" class="{{ 'on' if t == topic }}">{{ t }}</a>{% endfor %}
+  </nav>
+  <nav class="tabs">
+    {% for l in levels %}<a href="?topic={{ topic }}&level={{ l }}" class="{{ 'on' if l == level }}">{{ l }}</a>{% endfor %}
+  </nav>
+
+  <div class="passage" id="passage">{% for ch in passage %}<span>{{ ch }}</span>{% endfor %}</div>
+
+  <form method="post" action="/result" id="game">
+    <textarea id="typed" name="typed" autofocus autocomplete="off" autocorrect="off"
+              autocapitalize="off" spellcheck="false"
+              placeholder="Start typing here. The clock starts with your first key."></textarea>
+    <input type="hidden" name="passage" value="{{ passage }}">
+    <input type="hidden" name="topic" value="{{ topic }}">
+    <input type="hidden" name="level" value="{{ level }}">
+    <input type="hidden" name="seconds" id="seconds" value="0">
+    <div class="row">
+      <div class="live">
+        <span>Time <b id="t">0.0</b>s</span>
+        <span>Speed <b id="wpm">0</b> wpm</span>
+        <span>Progress <b id="pct">0</b>%</span>
+      </div>
+    </div>
+    <div class="row">
+      <input type="text" name="name" placeholder="Your name (optional)" maxlength="20">
+      <button type="submit">Finish</button>
+      <a class="btn" href="?topic={{ topic }}&level={{ level }}" style="background:transparent;color:var(--accent);border:1px solid var(--line)">New passage</a>
+    </div>
+  </form>
+</div>
+
+{% if scores %}
+<div class="card">
+  <h2 style="margin-top:0;font-size:18px">High scores</h2>
+  {% include "_scores.html" %}
+</div>
+{% endif %}
+
+<script>
+  const target = {{ passage|tojson }};
+  const box = document.getElementById("typed");
+  const spans = document.querySelectorAll("#passage span");
+  const form = document.getElementById("game");
+  let start = null, timer = null;
+
+  function elapsed() { return start ? (performance.now() - start) / 1000 : 0; }
+
+  function tick() {
+    const s = elapsed();
+    document.getElementById("t").textContent = s.toFixed(1);
+    const words = box.value.length / 5;
+    document.getElementById("wpm").textContent = s > 1 ? Math.round(words / (s / 60)) : 0;
+  }
+
+  box.addEventListener("paste", e => e.preventDefault());
+
+  box.addEventListener("input", () => {
+    if (!start && box.value.length) { start = performance.now(); timer = setInterval(tick, 100); }
+    const v = box.value;
+    spans.forEach((sp, i) => {
+      sp.className = i < v.length ? (v[i] === target[i] ? "ok" : "bad") : (i === v.length ? "cur" : "");
+    });
+    document.getElementById("pct").textContent = Math.min(100, Math.round(100 * v.length / target.length));
+    if (v.length >= target.length) form.requestSubmit();
+  });
+
+  form.addEventListener("submit", e => {
+    if (!start || !box.value.trim()) { e.preventDefault(); box.focus(); return; }
+    clearInterval(timer);
+    document.getElementById("seconds").value = elapsed().toFixed(2);
+  });
+
+  spans[0] && (spans[0].className = "cur");
+</script>
+{% endblock %}

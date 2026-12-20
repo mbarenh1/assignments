@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0">{{ verdict }}</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">{{ res.net_wpm }}</div><div class="l">Net words per minute</div></div>
+    <div class="stat"><div class="v">{{ res.accuracy }}%</div><div class="l">Accuracy</div></div>
+    <div class="stat"><div class="v">{{ res.gross_wpm }}</div><div class="l">Raw speed (wpm)</div></div>
+    <div class="stat"><div class="v">{{ res.seconds }}s</div><div class="l">Time</div></div>
+  </div>
+  <p class="muted">{{ topic|capitalize }}, {{ level }} · {{ res.correct_chars }} of {{ res.chars_typed }} characters correct
+    {% if rank <= 10 %}· <b>#{{ rank }} on the high-score table!</b>{% endif %}</p>
+  <div class="row">
+    <a class="btn" href="/?topic={{ topic }}&level={{ level }}">Play again</a>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:18px">Words to practise</h2>
+  {% if res.missed_words %}
+  <table>
+    <tr><th>Should be</th><th>You typed</th></tr>
+    {% for want, got in res.missed_words %}
+    <tr><td>{{ want }}</td><td class="wrong">{{ got or "(missed)" }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No mistakes. Every word was right!</p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0;font-size:18px">High scores</h2>
+  {% include "_scores.html" %}
+</div>
+{% endblock %}
